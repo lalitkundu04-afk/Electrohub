@@ -22,8 +22,12 @@
     .product { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
     .product h3 { margin: 0 0 4px; font-size: 1rem; }
     .tag { display: inline-block; font-size: 0.72rem; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; font-weight: 600; }
+    .stock-badge { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 700; }
+    .in-stock { background: #dcfce7; color: #166534; }
+    .out-of-stock { background: #fee2e2; color: #991b1b; }
     .price { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0 12px; }
     .btn { display: inline-block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-disabled { background: #94a3b8; cursor: not-allowed; pointer-events: none; }
     .btn-dark { background: #0f172a; }
     .form-grid { display: grid; gap: 10px; }
     input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.95rem; }
@@ -68,27 +72,16 @@
       <p class="note">Button dabane par seedha WhatsApp khulega aur aapki booking details pre-fill ho jayengi.</p>
     </div>
 
-    <div class="card">
-      <h2>Direct WhatsApp Contact</h2>
-      <p>Kisi bhi product ki keemat ya fitting ke liye seedha message karein.</p>
-      <a class="btn btn-dark" href="https://wa.me/919053072303?text=Hello%20ElectroHub%2C%20mujhe%20jankari%20chahiye.">WhatsApp Message</a>
-    </div>
-  </main>
-
-  <script>
-    // Shop WhatsApp number (country code ke saath, bina + ke)
-    const WHATSAPP_NUMBER = "919053072303";
-
-    // Sample products list — aap yahan naam aur price apni dukaan ke hisaab se badal sakte hain
+    // Sample products list — aap yahan naam, price aur inStock (true/false) badal sakte hain
     const PRODUCTS = [
-      { name: "Sine Wave Inverter 900VA", category: "Inverters", price: "₹5,499" },
-      { name: "Inverter Battery 150Ah", category: "Inverters", price: "₹12,999" },
-      { name: "High-Speed Ceiling Fan 1200mm", category: "Fans", price: "₹1,450" },
-      { name: "Table / Pedestal Fan", category: "Fans", price: "₹1,899" },
-      { name: "Instant Geyser 3L", category: "Geysers", price: "₹2,799" },
-      { name: "Storage Geyser 15L", category: "Geysers", price: "₹5,999" },
-      { name: "FR Copper Wire Coil (90m)", category: "Wiring", price: "₹1,550" },
-      { name: "Modular Switch Board Kit", category: "Wiring", price: "₹850" }
+      { name: "Sine Wave Inverter 900VA", category: "Inverters", price: "₹5,499", inStock: true },
+      { name: "Inverter Battery 150Ah", category: "Inverters", price: "₹12,999", inStock: true },
+      { name: "High-Speed Ceiling Fan 1200mm", category: "Fans", price: "₹1,450", inStock: true },
+      { name: "Table / Pedestal Fan", category: "Fans", price: "₹1,899", inStock: false },
+      { name: "Instant Geyser 3L", category: "Geysers", price: "₹2,799", inStock: true },
+      { name: "Storage Geyser 15L", category: "Geysers", price: "₹5,999", inStock: true },
+      { name: "FR Copper Wire Coil (90m)", category: "Wiring", price: "₹1,550", inStock: true },
+      { name: "Modular Switch Board Kit", category: "Wiring", price: "₹850", inStock: false }
     ];
 
     const productGrid = document.getElementById("productGrid");
@@ -102,14 +95,25 @@
 
       productGrid.innerHTML = filtered.map(item => {
         const msg = encodeURIComponent(`Hello ElectroHub, mujhe "${item.name}" (${item.price}) order/jankari chahiye.`);
+        const isAvailable = item.inStock !== false;
+        const stockBadge = isAvailable
+          ? `<span class="stock-badge in-stock">In Stock</span>`
+          : `<span class="stock-badge out-of-stock">Out of Stock</span>`;
+        const actionBtn = isAvailable
+          ? `<a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">WhatsApp Order</a>`
+          : `<span class="btn btn-disabled">Out of Stock</span>`;
+
         return `
           <div class="product">
             <div>
-              <span class="tag">${item.category}</span>
+              <div>
+                <span class="tag">${item.category}</span>
+                ${stockBadge}
+              </div>
               <h3>${item.name}</h3>
               <div class="price">${item.price}</div>
             </div>
-            <a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">WhatsApp Order</a>
+            ${actionBtn}
           </div>
         `;
       }).join("");
