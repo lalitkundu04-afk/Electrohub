@@ -4,27 +4,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
   <title>ElectroHub — Kundu Electronics</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    header { background: #0f172a; color: #fff; padding: 20px; text-align: center; }
-    main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
-    .btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 20px 16px; text-align: center; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 6px 0 0; opacity: 0.85; font-size: 0.95rem; }
+    main { max-width: 820px; margin: 20px auto; padding: 0 14px 40px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .card h2 { margin: 0 0 12px; font-size: 1.2rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .product { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .product h3 { margin: 0 0 4px; font-size: 1rem; }
+    .tag { display: inline-block; font-size: 0.72rem; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; font-weight: 600; }
+    .price { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 6px 0 12px; }
+    .btn { display: inline-block; text-align: center; background: #16a34a; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-dark { background: #0f172a; }
+    .form-grid { display: grid; gap: 10px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.95rem; }
+    textarea { min-height: 76px; resize: vertical; }
+    .note { font-size: 0.85rem; color: #475569; margin: 8px 0 0; }
   </style>
 </head>
 <body>
   <header>
     <h1>ElectroHub</h1>
-    <p>Kundu Electronics • Appliances & Repair</p>
+    <p>Kundu Electronics • Appliances &amp; Repair</p>
   </header>
   <main>
     <div class="card">
-      <h2>Storefront Live Soon</h2>
-      <p>Inverters, fans, geysers, wiring aur repair service ke liye WhatsApp par sampark karein.</p>
-      <a class="btn" href="https://wa.me/919053072303?text=Hello%20ElectroHub">WhatsApp Order</a>
+      <h2>Products Catalog</h2>
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Inverters">Inverters</button>
+        <button class="filter-btn" data-cat="Fans">Fans</button>
+        <button class="filter-btn" data-cat="Geysers">Geysers</button>
+        <button class="filter-btn" data-cat="Wiring">Wiring</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Book Repair Service</h2>
+      <form id="repairForm" class="form-grid">
+        <input type="text" id="custName" placeholder="Aapka Naam" required />
+        <input type="tel" id="custPhone" placeholder="Mobile Number" required />
+        <select id="appliance" required>
+          <option value="">Appliance chunein</option>
+          <option value="Inverter / Battery">Inverter / Battery</option>
+          <option value="Ceiling / Table Fan">Ceiling / Table Fan</option>
+          <option value="Geyser">Geyser</option>
+          <option value="House Wiring">House Wiring</option>
+          <option value="Cooler / Motor">Cooler / Motor</option>
+        </select>
+        <textarea id="issue" placeholder="Problem batayein (jaise: fan slow chal raha hai, inverter charge nahi ho raha)"></textarea>
+        <button type="submit" class="btn">WhatsApp par Repair Book Karein</button>
+      </form>
+      <p class="note">Button dabane par seedha WhatsApp khulega aur aapki booking details pre-fill ho jayengi.</p>
+    </div>
+
+    <div class="card">
+      <h2>Direct WhatsApp Contact</h2>
+      <p>Kisi bhi product ki keemat ya fitting ke liye seedha message karein.</p>
+      <a class="btn btn-dark" href="https://wa.me/919053072303?text=Hello%20ElectroHub%2C%20mujhe%20jankari%20chahiye.">WhatsApp Message</a>
     </div>
   </main>
+
+  <script>
+    // Shop WhatsApp number (country code ke saath, bina + ke)
+    const WHATSAPP_NUMBER = "919053072303";
+
+    // Sample products list — aap yahan naam aur price apni dukaan ke hisaab se badal sakte hain
+    const PRODUCTS = [
+      { name: "Sine Wave Inverter 900VA", category: "Inverters", price: "₹5,499" },
+      { name: "Inverter Battery 150Ah", category: "Inverters", price: "₹12,999" },
+      { name: "High-Speed Ceiling Fan 1200mm", category: "Fans", price: "₹1,450" },
+      { name: "Table / Pedestal Fan", category: "Fans", price: "₹1,899" },
+      { name: "Instant Geyser 3L", category: "Geysers", price: "₹2,799" },
+      { name: "Storage Geyser 15L", category: "Geysers", price: "₹5,999" },
+      { name: "FR Copper Wire Coil (90m)", category: "Wiring", price: "₹1,550" },
+      { name: "Modular Switch Board Kit", category: "Wiring", price: "₹850" }
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    // Products ko screen par dikhane ka function
+    function renderProducts(category) {
+      const filtered = category === "All"
+        ? PRODUCTS
+        : PRODUCTS.filter(item => item.category === category);
+
+      productGrid.innerHTML = filtered.map(item => {
+        const msg = encodeURIComponent(`Hello ElectroHub, mujhe "${item.name}" (${item.price}) order/jankari chahiye.`);
+        return `
+          <div class="product">
+            <div>
+              <span class="tag">${item.category}</span>
+              <h3>${item.name}</h3>
+              <div class="price">${item.price}</div>
+            </div>
+            <a class="btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${msg}">WhatsApp Order</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Category filter click handler
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    // Repair form submit handler
+    document.getElementById("repairForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const appliance = document.getElementById("appliance").value;
+      const issue = document.getElementById("issue").value.trim() || "General checkup";
+
+      const text = encodeURIComponent(
+        `Hello ElectroHub, Repair Booking:\n` +
+        `Naam: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Appliance: ${appliance}\n` +
+        `Problem: ${issue}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    });
+
+    // Initial render
+    renderProducts("All");
+  </script>
 </body>
 </html>
-
