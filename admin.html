@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroHub Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef3ff;color:#172554}
+header{background:#123c91;color:white;padding:20px}
+header h2{margin:0}
+.container{padding:16px;max-width:900px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #0001}
+.card h3{margin:0 0 8px}
+section{background:white;margin-top:18px;padding:18px;border-radius:14px}
+input,button{padding:12px;border-radius:8px;border:1px solid #ccc;width:100%;margin:6px 0}
+button{background:#1454c4;color:white;border:0;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h2>⚡ ElectroHub Admin</h2>
+<p>Kundu Electronics & Electric Works</p>
+</header>
+<div class="container">
+<div class="cards">
+<div class="card"><h3>📦 Products</h3><b id="products">0</b></div>
+<div class="card"><h3>🛒 Orders</h3><b id="orders">0</b></div>
+<div class="card"><h3>👥 Customers</h3><b>Manage Customers</b></div>
+<div class="card"><h3>🔧 Repairing</h3><b>Service Requests</b></div>
+</div>
+<section>
+<h3>Add New Product</h3>
+<input id="name" placeholder="Product Name">
+<input id="price" type="number" placeholder="Price ₹">
+<button onclick="addProduct()">Add Product</button>
+<div id="productList"></div>
+</section>
+</div>
+<script>
+let items=JSON.parse(localStorage.getItem('ehProducts')||'[]');
+function render(){
+document.getElementById('products').textContent=items.length;
+document.getElementById('productList').innerHTML=items.map((p,i)=>`<p>${p.name} - ₹${p.price} <button onclick="removeProduct(${i})">Delete</button></p>`).join('');
+}
+function addProduct(){
+let name=document.getElementById('name').value.trim();
+let price=Number(document.getElementById('price').value);
+if(!name||price<=0){alert('Enter valid product details');return;}
+items.push({name,price});
+localStorage.setItem('ehProducts',JSON.stringify(items));
+document.getElementById('name').value='';
+document.getElementById('price').value='';
+render();
+}
+function removeProduct(i){
+items.splice(i,1);
+localStorage.setItem('ehProducts',JSON.stringify(items));
+render();
+}
+render();
+</script>
+</body>
+</html>0
+
