@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c3a">
+<meta name="description" content="ElectroHub - Kundu Electronics. Electrical appliances, product enquiries and repair booking.">
+<link rel="manifest" href="manifest.json">
+<title>ElectroHub — Kundu Electronics</title>
+<style>
+:root{--navy:#101c3a;--blue:#2457d6;--cyan:#12b8c8;--ink:#15213b;--muted:#64748b;--line:#e4eaf3;--bg:#f3f6fb;--green:#138a52}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(125deg,#101c3a,#1c438b 72%,#087e91);color:#fff;padding:25px 16px 30px}
+.top{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:26px;font-weight:900}.brand h1{font-size:1.65rem;margin:0}.brand p{margin:3px 0 0;color:#dbeafe;font-size:.9rem}
+.hero{max-width:1050px;margin:28px auto 0}.hero h2{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.1;margin:0 0 10px}.hero p{margin:0;color:#dbeafe}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+main{max-width:1050px;margin:22px auto;padding:0 14px 50px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 20px #14264a0a}.panel h2{margin:0 0 14px;font-size:1.2rem}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:190px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:85px;resize:vertical}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.filter{border:1px solid #cbd5e1;background:#fff;color:var(--ink);padding:8px 13px;border-radius:30px;font-weight:650;cursor:pointer}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.product{border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;min-height:190px}.product h3{font-size:1rem;margin:8px 0}.tag{display:inline-block;background:#eaf0ff;color:#2449a2;padding:4px 9px;border-radius:30px;font-size:.72rem;font-weight:700}.stock{font-size:.72rem;font-weight:750;margin-left:5px}.yes{color:var(--green)}.no{color:#b42318}.price{font-weight:850;font-size:1.1rem;margin:8px 0 13px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:white;text-decoration:none;font:inherit;font-weight:750;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.btn.blue{background:var(--blue)}.btn.dark{background:var(--navy)}.btn.light{background:#eaf0ff;color:#1e40af}.btn:disabled{opacity:.45;cursor:not-allowed}.small{font-size:.84rem;color:var(--muted);line-height:1.5}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:4px 10px;font-weight:800}.hidden{display:none!important}.admin-item{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;margin:8px 0}.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+@media(max-width:600px){.top{align-items:flex-start}.brand h1{font-size:1.35rem}.formgrid{grid-template-columns:1fr}.admin-item{grid-template-columns:1fr 1fr}.admin-item input:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">⚡</div><div><h1>ElectroHub</h1><p>Kundu Electronics • Appliances & Repair</p></div></div><button class="btn light" id="installBtn" hidden>Install App</button></div>
+ <div class="hero"><h2>Ghar aur dukaan ke liye<br>electrical solutions</h2><p>Appliance kharidein, product ki jankari lein ya repair booking karein.</p><div class="hero-actions"><a class="btn" href="#products">Products dekhein</a><a class="btn light" href="#repair">Repair book karein</a></div></div>
+</header>
+<main>
+ <section class="panel" id="products"><h2>🛍️ Products Catalog</h2><div class="toolbar"><input id="search" type="search" placeholder="Product search karein..."><button class="btn dark" id="cartToggle">Cart (<span id="cartCount">0</span>)</button></div>
+ <div class="filters" id="filters"></div><div class="grid" id="productGrid"></div><p class="small">Prices aur availability ki pushti WhatsApp par karein.</p></section>
+ <section class="panel hidden" id="cartPanel"><h2>🛒 Aapka Cart</h2><div id="cartItems"></div><div class="actions" style="margin-top:12px"><button class="btn" id="checkout">WhatsApp par order bhejein</button><button class="btn light" id="clearCart">Cart saaf karein</button></div></section>
+ <section class="panel" id="repair"><h2>🛠️ Book Repair Service</h2><form id="repairForm" class="formgrid">
+ <input id="custName" placeholder="Aapka naam" required><input id="custPhone" type="tel" placeholder="Mobile number" pattern="[0-9+ ()-]{8,16}" required>
+ <select id="appliance" required><option value="">Appliance chunein</option><option>Inverter / Battery</option><option>Ceiling / Table Fan</option><option>Geyser</option><option>House Wiring</option><option>Cooler / Motor</option><option>Other</option></select>
+ <input id="area" placeholder="Area / gaon (optional)"><textarea class="full" id="issue" placeholder="Problem batayein"></textarea><button class="btn full" type="submit">WhatsApp par Repair Book Karein</button></form><p class="small">Submit karne par WhatsApp khulega aur booking details message mein aa jayengi.</p></section>
+ <section class="panel"><h2>📞 Direct WhatsApp Contact</h2><p class="small">Product price, fitting ya availability ke liye seedha message karein.</p><a class="btn dark" id="directChat" target="_blank" rel="noopener">WhatsApp Chat · 9053072303</a></section>
+ <section class="panel"><details><summary><strong>Admin: Products manage karein</strong></summary><p class="small">Yahan kiye gaye changes isi browser/device mein save honge. Public website par sabhi visitors ko update dikhane ke liye updated file dobara publish karni hogi.</p><div id="adminList"></div><button class="btn blue" id="addProduct" type="button">+ Product add karein</button><button class="btn dark" id="saveProducts" type="button">Changes save karein</button><button class="btn light" id="resetProducts" type="button">Default restore</button></details></section>
+ <div class="footer">© <span id="year"></span> ElectroHub · Kundu Electronics</div>
+</main>
+<script>
+const WHATSAPP="919053072303";
+const DEFAULT_PRODUCTS=[
+{name:"Sine Wave Inverter 900VA",category:"Inverters",price:"₹5,499",inStock:true},
+{name:"Inverter Battery 150Ah",category:"Inverters",price:"₹12,999",inStock:true},
+{name:"High-Speed Ceiling Fan 1200mm",category:"Fans",price:"₹1,450",inStock:true},
+{name:"Table / Pedestal Fan",category:"Fans",price:"₹1,899",inStock:false},
+{name:"Instant Geyser 3L",category:"Geysers",price:"₹2,799",inStock:true},
+{name:"Storage Geyser 15L",category:"Geysers",price:"₹5,999",inStock:true},
+{name:"FR Copper Wire Coil (90m)",category:"Wiring",price:"₹1,550",inStock:true},
+{name:"Modular Switch Board Kit",category:"Wiring",price:"₹850",inStock:false}
+];
+let products=JSON.parse(localStorage.getItem("eh_products")||"null")||DEFAULT_PRODUCTS.map(x=>({...x}));
+let cart={};let active="All";
+const $=id=>document.getElementById(id);
+const wa=msg=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+$("directChat").href=wa("Hello ElectroHub, mujhe product ki jankari chahiye.");
+function categories(){return ["All",...new Set(products.map(p=>p.category).filter(Boolean))]}
+function renderFilters(){$("filters").innerHTML=categories().map(c=>`<button class="filter ${active===c?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderProducts()})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderProducts(){let q=$("search").value.toLowerCase();let list=products.filter(p=>(active==="All"||p.category===active)&&(p.name+" "+p.category).toLowerCase().includes(q));$("productGrid").innerHTML=list.length?list.map(p=>{let i=products.indexOf(p);return `<article class="product"><div><span class="tag">${esc(p.category)}</span><span class="stock ${p.inStock?"yes":"no"}">${p.inStock?"In Stock":"Out of Stock"}</span><h3>${esc(p.name)}</h3><div class="price">${esc(p.price)}</div></div><button class="btn ${p.inStock?"":"light"}" ${p.inStock?"":"disabled"} onclick="addCart(${i})">${p.inStock?"Add to Cart":"Unavailable"}</button></article>`}).join(""):'<p class="small">Koi product nahi mila.</p>'}
+function addCart(i){cart[i]=(cart[i]||0)+1;renderCart()}
+function renderCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);$("cartCount").textContent=count;$("cartItems").innerHTML=Object.keys(cart).length?Object.entries(cart).map(([i,n])=>`<div class="cart-row"><div><strong>${esc(products[i]?.name||"Product")}</strong><div class="small">${esc(products[i]?.price||"")}</div></div><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${n}<button onclick="changeQty(${i},1)">+</button></div></div>`).join(""):'<p class="small">Cart abhi khaali hai.</p>'}
+function changeQty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+$("search").addEventListener("input",renderProducts);$("cartToggle").onclick=()=>$("cartPanel").classList.toggle("hidden");$("clearCart").onclick=()=>{cart={};renderCart()};
+$("checkout").onclick=()=>{let lines=Object.entries(cart).map(([i,n])=>`${products[i].name} × ${n} (${products[i].price})`);if(!lines.length)return alert("Cart khaali hai.");window.open(wa("Hello ElectroHub, mera order enquiry:\n"+lines.join("\n")),"_blank","noopener")};
+$("repairForm").onsubmit=e=>{e.preventDefault();let msg=`Hello ElectroHub, Repair Booking:\nNaam: ${$("custName").value.trim()}\nPhone: ${$("custPhone").value.trim()}\nAppliance: ${$("appliance").value}\nArea: ${$("area").value.trim()||"Not provided"}\nProblem: ${$("issue").value.trim()||"General checkup"}`;window.open(wa(msg),"_blank","noopener")};
+function renderAdmin(){$("adminList").innerHTML=products.map((p,i)=>`<div class="admin-item"><input data-i="${i}" data-k="name" value="${esc(p.name)}" aria-label="Product name"><input data-i="${i}" data-k="price" value="${esc(p.price)}" aria-label="Price"><select data-i="${i}" data-k="category"><option ${p.category==="Inverters"?"selected":""}>Inverters</option><option ${p.category==="Fans"?"selected":""}>Fans</option><option ${p.category==="Geysers"?"selected":""}>Geysers</option><option ${p.category==="Wiring"?"selected":""}>Wiring</option><option ${p.category==="Other"?"selected":""}>Other</option></select><label class="small"><input style="width:auto" type="checkbox" data-i="${i}" data-k="inStock" ${p.inStock?"checked":""}> Stock</label></div>`).join("")}
+$("addProduct").onclick=()=>{products.push({name:"New Product",category:"Other",price:"Price on request",inStock:true});renderAdmin()};
+$("saveProducts").onclick=()=>{document.querySelectorAll("#adminList [data-i]").forEach(el=>{let p=products[+el.dataset.i],k=el.dataset.k;p[k]=k==="inStock"?el.checked:el.value});localStorage.setItem("eh_products",JSON.stringify(products));renderFilters();renderProducts();renderAdmin();alert("Products is device par save ho gaye.")};
+$("resetProducts").onclick=()=>{if(confirm("Default products restore karein?")){products=DEFAULT_PRODUCTS.map(x=>({...x}));localStorage.removeItem("eh_products");renderAdmin();renderFilters();renderProducts()}};
+$("year").textContent=new Date().getFullYear();renderFilters();renderProducts();renderCart();renderAdmin();
+let installPrompt;$("installBtn").hidden=true;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("installBtn").hidden=false});$("installBtn").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("installBtn").hidden=true}};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "ElectroHub - Kundu Electronics",
+  "short_name": "ElectroHub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#101c3a",
+  "description": "Appliances, product enquiries and repair booking"
+}
